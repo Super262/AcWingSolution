@@ -19,27 +19,28 @@ private:
     {
         int left;
         int right;
-
-        bool operator<(const Range &b) const
-        {
-            return right < b.right;
-        }
     };
 
-    int min_connection(Range *ranges, const int &n)
+    int min_connection(Range *ranges, int n)
     {
         int ans = 0;
         int end = -0x7f7f7f7f;
-        sort(ranges, ranges + n);
+
+        sort(ranges, ranges + n,
+             [](const Range &a, const Range &b)
+             {
+                 return a.right < b.right;
+             });
+
         for (int i = 0; i < n; ++i)
         {
             if (ranges[i].left <= end)
-            {
                 continue;
-            }
+
             ++ans;
             end = ranges[i].right;
         }
+    
         return ans;
     }
 
@@ -47,12 +48,14 @@ private:
     {
         int n;
         scanf("%d", &n);
-        Range ranges[n];
+        Range *ranges = (Range *)malloc(sizeof(struct Range) * n);
+
         for (int i = 0; i < n; ++i)
-        {
             scanf("%d%d", &ranges[i].left, &ranges[i].right);
-        }
+
         printf("%d\n", min_connection(ranges, n));
+        
+        free(ranges);
         return 0;
     }
 };
